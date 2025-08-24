@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - TS Clothing Studio</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.4.1/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Montserrat', sans-serif; }
+    .floating-btn { box-shadow: 0 8px 24px rgba(0,0,0,0.18); }
+    .transition-all { transition: all 0.3s cubic-bezier(.4,0,.2,1); }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-pink-100 via-purple-100 to-blue-100 min-h-screen relative transition-all">
+  <!-- Navbar -->
+  <nav class="flex justify-between items-center px-6 py-4 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-md fixed w-full z-20 shadow-md">
+    <a href="index.html" class="text-3xl font-black tracking-tight text-purple-700 dark:text-pink-400">TS Clothing Studio</a>
+    <div class="hidden md:flex gap-8 text-lg font-bold">
+      <a href="shop.html" class="hover:text-pink-500 transition-all">Shop</a>
+      <a href="about.html" class="hover:text-pink-500 transition-all">About</a>
+      <a href="contact.html" class="hover:text-pink-500 transition-all">Contact</a>
+      <a href="admin.html" class="hover:text-pink-500 transition-all">Admin</a>
+    </div>
+    <div class="flex gap-4 items-center">
+      <button id="darkModeToggle" class="floating-btn p-2 rounded-full bg-zinc-200 dark:bg-zinc-700 hover:bg-pink-400 dark:hover:bg-pink-500 transition-all">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m8.66-13.66l-.71.71M4.05 19.07l-.71.71M21 12h-1M4 12H3m16.66 5.66l-.71-.71M4.05 4.93l-.71-.71" /></svg>
+      </button>
+      <button id="loginBtn" class="floating-btn px-4 py-2 rounded-full bg-purple-600 text-white font-bold hover:bg-pink-500 transition-all">Login</button>
+      <a href="cart.html" class="floating-btn p-2 rounded-full bg-pink-500 text-white hover:bg-purple-600 transition-all relative">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.35 2.7A1 1 0 007 17h10a1 1 0 00.95-.68l3.58-7.16A1 1 0 0021 8H7.42" /></svg>
+        <span id="cartCount" class="absolute -top-2 -right-2 bg-white text-pink-500 rounded-full px-2 text-xs font-bold">0</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="pt-32 pb-16 px-4 md:px-0 max-w-6xl mx-auto">
+    <!-- Hero Section -->
+    <section class="text-center mb-16">
+      <h1 class="text-5xl md:text-7xl font-black mb-6 text-purple-700 dark:text-pink-400">About TS Clothing Studio</h1>
+      <p class="text-xl md:text-2xl text-zinc-700 dark:text-zinc-200 max-w-3xl mx-auto">We're not just selling clothes. We're creating a movement. A revolution in fashion that speaks to the bold, the fearless, and the unapologetically authentic.</p>
+    </section>
+
+    <!-- Our Story -->
+    <section class="mb-16">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="text-4xl font-black mb-6 text-purple-700 dark:text-pink-400">Our Story</h2>
+          <p class="text-lg text-zinc-700 dark:text-zinc-300 mb-4 leading-relaxed">
+            Born from the streets, raised by the culture. TS Clothing Studio started as a dream in a small garage, where two friends decided that fashion should be more than just fabric—it should be a statement.
+          </p>
+          <p class="text-lg text-zinc-700 dark:text-zinc-300 mb-4 leading-relaxed">
+            What began as late-night design sessions and weekend pop-up shops has evolved into a global movement. We've stayed true to our roots while pushing the boundaries of what streetwear can be.
+          </p>
+          <p class="text-lg text-zinc-700 dark:text-zinc-300 leading-relaxed">
+            Today, we're not just a brand—we're a community. A family of creators, dreamers, and rule-breakers who believe that style is the ultimate form of self-expression.
+          </p>
+        </div>
+        <div class="bg-white dark:bg-zinc-800 rounded-2xl shadow-lg p-8 text-center">
+          <div class="text-6xl mb-4">🎨</div>
+          <h3 class="text-2xl font-bold mb-4">Started in 2020</h3>
+          <p class="text-zinc-600 dark:text-zinc-400">From garage to global</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission & Values -->
+    <section class="mb-16">
+      <h2 class="text-4xl font-black mb-12 text-center text-purple-700 dark:text-pink-400">Our Mission & Values</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-white dark:bg-zinc-800 rounded-2xl shadow-lg p-8 text-center hover:scale-105 transition-all">
+          <div class="text-4xl mb-4">💪</div>
+          <h3 class="text-xl font-bold mb-4">Authenticity</h3>
+          <p class="text-zinc-600 dark:text-zinc-400">We believe in being unapologetically real. Every design, every piece, every decision is made with integrity and purpose.</p>
+        </div>
+        <div class="bg-white dark:bg-zinc-800 rounded-2xl shadow-lg p-8 text-center hover:scale-105 transition-all">
+          <div class="text-4xl mb-4">🌍</div>
+          <h3 class="text-xl font-bold mb-4">Sustainability</h3>
+          <p class="text-zinc-600 dark:text-zinc-400">Fashion shouldn't cost the earth. We're committed to ethical production and sustainable practices.</p>
+        </div>
+        <div class="bg-white dark:bg-zinc-800 rounded-2xl shadow-lg p-8 text-center hover:scale-105 transition-all">
+          <div class="text-4xl mb-4">🚀</div>
+          <h3 class="text-xl font-bold mb-4">Innovation</h3>
+          <p class="text-zinc-600 dark:text-zinc-400">We're constantly pushing boundaries, experimenting with new materials, and redefining what streetwear means.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="mb-16">
+      <h2 class="text-4xl font-black mb-12 text-center text-purple-700 dark:text-pink-400">Meet the Team</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="bg-white dark:bg-zinc-800 rounded-2xl shadow-lg p-8 text-center hover:scale-105 transition-all">
+          <div class="w-32 h-32 bg-gradient-to-br from-pink-400 to-purple-600 rounded-full mx-auto mb-4 flex items-center justify-center text-4xl font-bold text-white">TS</div>
+          <h3 class="text-xl font-bold mb-2">Taylor Smith</h3>
+          <p class="text-pink-500 font-bold mb-4">Founder & Creative Director</p>
+          <p class="text-zinc-600 dark:text-zinc-400">Visionary designer with a passion for pushing boundaries and creating pieces that tell stories.</p>
+        </div>
+        <div class="bg-white dark:bg-zinc-800 rounded-2xl shadow-lg p-8 text-center hover:scale-105 transition-all">
+          <div class="w-32 h-32 bg-gradient-to-br from-purple-400 to-blue-600 rounded-full mx-auto mb-4 flex items-center justify-center text-4xl font-bold text-white">MJ</div>
+          <h3 class="text-xl font-bold mb-2">Maya Johnson</h3>
+          <p class="text-pink-500 font-bold mb-4">Head of Design</p>
+          <p class="text-zinc-600 dark:text-zinc-400">Creative genius behind our most iconic pieces. Every design starts with her vision.</p>
+        </div>
+        <div class="bg-white dark:bg-zinc-800 rounded-2xl shadow-lg p-8 text-center hover:scale-105 transition-all">
+          <div class="w-32 h-32 bg-gradient-to-br from-blue-400 to-green-600 rounded-full mx-auto mb-4 flex items-center justify-center text-4xl font-bold text-white">AK</div>
+          <h3 class="text-xl font-bold mb-2">Alex Kim</h3>
+          <p class="text-pink-500 font-bold mb-4">Operations Manager</p>
+          <p class="text-zinc-600 dark:text-zinc-400">The mastermind behind our seamless operations and customer experience.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="mb-16">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div class="text-center">
+          <div class="text-4xl md:text-5xl font-black text-pink-500 mb-2">10K+</div>
+          <p class="text-zinc-600 dark:text-zinc-400">Happy Customers</p>
+        </div>
+        <div class="text-center">
+          <div class="text-4xl md:text-5xl font-black text-purple-500 mb-2">50+</div>
+          <p class="text-zinc-600 dark:text-zinc-400">Unique Designs</p>
+        </div>
+        <div class="text-center">
+          <div class="text-4xl md:text-5xl font-black text-blue-500 mb-2">25</div>
+          <p class="text-zinc-600 dark:text-zinc-400">Countries Reached</p>
+        </div>
+        <div class="text-center">
+          <div class="text-4xl md:text-5xl font-black text-green-500 mb-2">4</div>
+          <p class="text-zinc-600 dark:text-zinc-400">Years Strong</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="text-center">
+      <h2 class="text-3xl font-bold mb-6 text-purple-700 dark:text-pink-400">Ready to Join the Movement?</h2>
+      <p class="text-lg text-zinc-700 dark:text-zinc-200 mb-8">Discover our latest collection and become part of the TS Clothing Studio family.</p>
+      <a href="shop.html" class="floating-btn px-8 py-4 rounded-xl bg-pink-500 text-white text-xl font-bold hover:bg-purple-600 transition-all">
+        Shop Now
+      </a>
+    </section>
+  </div>
+
+  <!-- Login/Register Modal -->
+  <div id="loginModal" class="fixed inset-0 bg-black/40 flex items-center justify-center z-50 hidden">
+    <div class="bg-white dark:bg-zinc-900 rounded-2xl p-8 w-full max-w-md shadow-2xl relative">
+      <button id="closeLoginModal" class="absolute top-4 right-4 text-zinc-400 hover:text-pink-500 text-2xl">&times;</button>
+      <h3 class="text-2xl font-bold mb-4">Login to TS Clothing Studio</h3>
+      <form id="loginForm" class="flex flex-col gap-4">
+        <input type="email" name="email" placeholder="Email" required class="p-3 rounded bg-zinc-100 dark:bg-zinc-800">
+        <input type="password" name="password" placeholder="Password" required class="p-3 rounded bg-zinc-100 dark:bg-zinc-800">
+        <button type="submit" class="floating-btn bg-purple-600 text-white font-bold py-3 rounded hover:bg-pink-500 transition-all">Login</button>
+      </form>
+      <p class="mt-4 text-sm text-zinc-500">Don't have an account? <button id="showRegister" class="text-pink-500 font-bold">Register</button></p>
+      <form id="registerForm" class="flex-col gap-4 hidden mt-4">
+        <input type="text" name="name" placeholder="Name" required class="p-3 rounded bg-zinc-100 dark:bg-zinc-800">
+        <input type="email" name="email" placeholder="Email" required class="p-3 rounded bg-zinc-100 dark:bg-zinc-800">
+        <input type="password" name="password" placeholder="Password" required class="p-3 rounded bg-zinc-100 dark:bg-zinc-800">
+        <button type="submit" class="floating-btn bg-pink-500 text-white font-bold py-3 rounded hover:bg-purple-600 transition-all">Register</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="w-full py-8 text-center text-zinc-500 dark:text-zinc-400 bg-white/80 dark:bg-zinc-900/80 mt-16">
+    &copy; 2024 TS Clothing Studio. All rights reserved.
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Dark mode toggle
+      const darkModeToggle = document.getElementById('darkModeToggle');
+      const html = document.documentElement;
+      darkModeToggle.addEventListener('click', () => {
+        html.classList.toggle('dark');
+        localStorage.setItem('tsc_dark', html.classList.contains('dark'));
+      });
+      if (localStorage.getItem('tsc_dark') === 'true') html.classList.add('dark');
+
+      // Login/Register modal
+      const loginBtn = document.getElementById('loginBtn');
+      const loginModal = document.getElementById('loginModal');
+      const closeLoginModal = document.getElementById('closeLoginModal');
+      const showRegister = document.getElementById('showRegister');
+      const loginForm = document.getElementById('loginForm');
+      const registerForm = document.getElementById('registerForm');
+      loginBtn.onclick = () => loginModal.classList.remove('hidden');
+      closeLoginModal.onclick = () => loginModal.classList.add('hidden');
+      showRegister.onclick = () => {
+        loginForm.classList.add('hidden');
+        registerForm.classList.remove('hidden');
+      };
+
+      // Update cart count
+      const cart = JSON.parse(localStorage.getItem('tsc_cart') || '[]');
+      document.getElementById('cartCount').textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+    });
+  </script>
+</body>
+</html> 

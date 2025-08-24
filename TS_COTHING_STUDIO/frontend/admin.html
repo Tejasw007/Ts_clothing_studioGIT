@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - TS Clothing Studio</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.4.1/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Montserrat', sans-serif; }
+    .floating-btn { box-shadow: 0 8px 24px rgba(0,0,0,0.18); }
+    .transition-all { transition: all 0.3s cubic-bezier(.4,0,.2,1); }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-pink-100 via-purple-100 to-blue-100 min-h-screen relative transition-all">
+  <!-- Navbar -->
+  <nav class="flex justify-between items-center px-6 py-4 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-md fixed w-full z-20 shadow-md">
+    <a href="index.html" class="text-3xl font-black tracking-tight text-purple-700 dark:text-pink-400">TS Clothing Studio</a>
+    <div class="hidden md:flex gap-8 text-lg font-bold">
+      <a href="shop.html" class="hover:text-pink-500 transition-all">Shop</a>
+      <a href="about.html" class="hover:text-pink-500 transition-all">About</a>
+      <a href="contact.html" class="hover:text-pink-500 transition-all">Contact</a>
+      <a href="admin.html" class="hover:text-pink-500 transition-all">Admin</a>
+    </div>
+    <div class="flex gap-4 items-center">
+      <button id="darkModeToggle" class="floating-btn p-2 rounded-full bg-zinc-200 dark:bg-zinc-700 hover:bg-pink-400 dark:hover:bg-pink-500 transition-all">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m8.66-13.66l-.71.71M4.05 19.07l-.71.71M21 12h-1M4 12H3m16.66 5.66l-.71-.71M4.05 4.93l-.71-.71" /></svg>
+      </button>
+      <button id="loginBtn" class="floating-btn px-4 py-2 rounded-full bg-purple-600 text-white font-bold hover:bg-pink-500 transition-all">Login</button>
+      <a href="cart.html" class="floating-btn p-2 rounded-full bg-pink-500 text-white hover:bg-purple-600 transition-all relative">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.35 2.7A1 1 0 007 17h10a1 1 0 00.95-.68l3.58-7.16A1 1 0 0021 8H7.42" /></svg>
+        <span id="cartCount" class="absolute -top-2 -right-2 bg-white text-pink-500 rounded-full px-2 text-xs font-bold">0</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="pt-32 pb-16 px-4 md:px-0 max-w-7xl mx-auto">
+    <h1 class="text-4xl md:text-5xl font-black mb-8 text-center text-purple-700 dark:text-pink-400">Admin Dashboard</h1>
+
+    <!-- Admin Check -->
+    <div id="adminCheck" class="text-center mb-8">
+      <p class="text-lg text-zinc-600 dark:text-zinc-400">Please login as admin to access the dashboard</p>
+      <button id="adminLoginBtn" class="floating-btn px-6 py-3 rounded-xl bg-pink-500 text-white font-bold hover:bg-purple-600 transition-all mt-4">
+        Login as Admin
+      </button>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="hidden">
+      <!-- Stats Overview -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <div class="bg-white dark:bg-zinc-800 rounded-2xl shadow-lg p-6 text-center">
+          <div class="text-3xl font-black text-pink-500 mb-2" id="totalProducts">0</div>
+          <p class="text-zinc-600 dark:text-zinc-400">Total Products</p>
+        </div>
+        <div class="bg-white dark:bg-zinc-800 rounded-2xl shadow-lg p-6 text-center">
+          <div class="text-3xl font-black text-purple-500 mb-2" id="totalUsers">0</div>
+          <p class="text-zinc-600 dark:text-zinc-400">Total Users</p>
+        </div>
+        <div class="bg-white dark:bg-zinc-800 rounded-2xl shadow-lg p-6 text-center">
+          <div class="text-3xl font-black text-blue-500 mb-2" id="totalOrders">0</div>
+          <p class="text-zinc-600 dark:text-zinc-400">Total Orders</p>
+        </div>
+        <div class="bg-white dark:bg-zinc-800 rounded-2xl shadow-lg p-6 text-center">
+          <div class="text-3xl font-black text-green-500 mb-2" id="totalRevenue">$0</div>
+          <p class="text-zinc-600 dark:text-zinc-400">Total Revenue</p>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="bg-white dark:bg-zinc-800 rounded-2xl shadow-lg p-6 mb-8">
+        <div class="flex flex-wrap gap-4 mb-6">
+          <button class="tab-btn floating-btn px-6 py-3 rounded-xl bg-pink-500 text-white font-bold hover:bg-purple-600 transition-all" data-tab="products">Products</button>
+          <button class="tab-btn floating-btn px-6 py-3 rounded-xl bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 font-bold hover:bg-pink-500 hover:text-white transition-all" data-tab="users">Users</button>
+          <button class="tab-btn floating-btn px-6 py-3 rounded-xl bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 font-bold hover:bg-pink-500 hover:text-white transition-all" data-tab="orders">Orders</button>
+        </div>
+
+        <!-- Products Tab -->
+        <div id="productsTab" class="tab-content">
+          <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold">Product Management</h2>
+            <button id="addProductBtn" class="floating-btn px-4 py-2 rounded-xl bg-green-500 text-white font-bold hover:bg-green-600 transition-all">
+              Add Product
+            </button>
+          </div>
+          <div id="productsList" class="space-y-4">
+            <!-- Products will be loaded here -->
+          </div>
+        </div>
+
+        <!-- Users Tab -->
+        <div id="usersTab" class="tab-content hidden">
+          <h2 class="text-2xl font-bold mb-6">User Management</h2>
+          <div id="usersList" class="space-y-4">
+            <!-- Users will be loaded here -->
+          </div>
+        </div>
+
+        <!-- Orders Tab -->
+        <div id="ordersTab" class="tab-content hidden">
+          <h2 class="text-2xl font-bold mb-6">Order Management</h2>
+          <div id="ordersList" class="space-y-4">
+            <!-- Orders will be loaded here -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add/Edit Product Modal -->
+  <div id="productModal" class="fixed inset-0 bg-black/40 flex items-center justify-center z-50 hidden">
+    <div class="bg-white dark:bg-zinc-900 rounded-2xl p-8 w-full max-w-2xl shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      <button id="closeProductModal" class="absolute top-4 right-4 text-zinc-400 hover:text-pink-500 text-2xl">&times;</button>
+      <h3 id="productModalTitle" class="text-2xl font-bold mb-6">Add New Product</h3>
+      
+      <form id="productForm" class="space-y-6">
+        <input type="hidden" id="productId" name="id">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <input type="text" id="productName" name="name" placeholder="Product Name" required class="p-3 rounded bg-zinc-100 dark:bg-zinc-800">
+          <input type="number" id="productPrice" name="price" placeholder="Price" step="0.01" required class="p-3 rounded bg-zinc-100 dark:bg-zinc-800">
+        </div>
+        <textarea id="productDescription" name="description" placeholder="Description" rows="3" required class="w-full p-3 rounded bg-zinc-100 dark:bg-zinc-800 resize-none"></textarea>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <select id="productCategory" name="category" required class="p-3 rounded bg-zinc-100 dark:bg-zinc-800">
+            <option value="">Select Category</option>
+            <option value="Hoodies">Hoodies</option>
+            <option value="T-Shirts">T-Shirts</option>
+            <option value="Pants">Pants</option>
+            <option value="Tops">Tops</option>
+            <option value="Jackets">Jackets</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Shoes">Shoes</option>
+            <option value="Sweatshirts">Sweatshirts</option>
+            <option value="Bottoms">Bottoms</option>
+            <option value="Shirts">Shirts</option>
+          </select>
+          <select id="productSize" name="size" required class="p-3 rounded bg-zinc-100 dark:bg-zinc-800">
+            <option value="">Select Size</option>
+            <option value="XS">XS</option>
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+            <option value="One Size">One Size</option>
+          </select>
+          <input type="text" id="productColor" name="color" placeholder="Color" required class="p-3 rounded bg-zinc-100 dark:bg-zinc-800">
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <input type="number" id="productStock" name="stock" placeholder="Stock Quantity" required class="p-3 rounded bg-zinc-100 dark:bg-zinc-800">
+          <input type="text" id="productImage" name="image" placeholder="Image filename (e.g., hoodie1.jpg)" required class="p-3 rounded bg-zinc-100 dark:bg-zinc-800">
+        </div>
+        <div class="flex gap-4">
+          <button type="submit" class="flex-1 floating-btn py-3 rounded-xl bg-pink-500 text-white font-bold hover:bg-purple-600 transition-all">
+            Save Product
+          </button>
+          <button type="button" id="cancelProductBtn" class="flex-1 floating-btn py-3 rounded-xl bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 font-bold hover:bg-zinc-300 dark:hover:bg-zinc-600 transition-all">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Login/Register Modal -->
+  <div id="loginModal" class="fixed inset-0 bg-black/40 flex items-center justify-center z-50 hidden">
+    <div class="bg-white dark:bg-zinc-900 rounded-2xl p-8 w-full max-w-md shadow-2xl relative">
+      <button id="closeLoginModal" class="absolute top-4 right-4 text-zinc-400 hover:text-pink-500 text-2xl">&times;</button>
+      <h3 class="text-2xl font-bold mb-4">Login to TS Clothing Studio</h3>
+      <form id="loginForm" class="flex flex-col gap-4">
+        <input type="email" name="email" placeholder="Email" required class="p-3 rounded bg-zinc-100 dark:bg-zinc-800">
+        <input type="password" name="password" placeholder="Password" required class="p-3 rounded bg-zinc-100 dark:bg-zinc-800">
+        <button type="submit" class="floating-btn bg-purple-600 text-white font-bold py-3 rounded hover:bg-pink-500 transition-all">Login</button>
+      </form>
+      <p class="mt-4 text-sm text-zinc-500">Don't have an account? <button id="showRegister" class="text-pink-500 font-bold">Register</button></p>
+      <form id="registerForm" class="flex-col gap-4 hidden mt-4">
+        <input type="text" name="name" placeholder="Name" required class="p-3 rounded bg-zinc-100 dark:bg-zinc-800">
+        <input type="email" name="email" placeholder="Email" required class="p-3 rounded bg-zinc-100 dark:bg-zinc-800">
+        <input type="password" name="password" placeholder="Password" required class="p-3 rounded bg-zinc-100 dark:bg-zinc-800">
+        <button type="submit" class="floating-btn bg-pink-500 text-white font-bold py-3 rounded hover:bg-purple-600 transition-all">Register</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="w-full py-8 text-center text-zinc-500 dark:text-zinc-400 bg-white/80 dark:bg-zinc-900/80 mt-16">
+    &copy; 2024 TS Clothing Studio. All rights reserved.
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      let currentUser = null;
+      let products = [];
+      let users = [];
+      let orders = [];
+
+      // Dark mode toggle
+      const darkModeToggle = document.getElementById('darkModeToggle');
+      const html = document.documentElement;
+      darkModeToggle.addEventListener('click', () => {
+        html.classList.toggle('dark');
+        localStorage.setItem('tsc_dark', html.classList.contains('dark'));
+      });
+      if (localStorage.getItem('tsc_dark') === 'true') html.classList.add('dark');
+
+      // Check if user is logged in and is admin
+      function checkAdminStatus() {
+        const user = JSON.parse(localStorage.getItem('tsc_user'));
+        const token = localStorage.getItem('tsc_token');
+        
+        if (user && token && user.is_admin) {
+          currentUser = user;
+          document.getElementById('adminCheck').classList.add('hidden');
+          document.getElementById('adminDashboard').classList.remove('hidden');
+          loadDashboardData();
+        }
+      }
+
+      // Load dashboard data
+      async function loadDashboardData() {
+        await Promise.all([
+          loadProducts(),
+          loadUsers(),
+          loadOrders()
+        ]);
+        updateStats();
+      }
+
+      // Load products
+      async function loadProducts() {
+        try {
+          const res = await fetch('http://localhost:5000/api/products');
+          products = await res.json();
+          displayProducts();
+        } catch (error) {
+          console.error('Error loading products:', error);
+        }
+      }
+
+      // Load users
+      async function loadUsers() {
+        try {
+          const res = await fetch('http://localhost:5000/api/users');
+          users = await res.json();
+          displayUsers();
+        } catch (error) {
+          console.error('Error loading users:', error);
+        }
+      }
+
+      // Load orders
+      async function loadOrders() {
+        try {
+          const res = await fetch('http://localhost:5000/api/orders');
+          orders = await res.json();
+          displayOrders();
+        } catch (error) {
+          console.error('Error loading orders:', error);
+        }
+      }
+
+      // Display products
+      function displayProducts() {
+        const container = document.getElementById('productsList');
+        container.innerHTML = products.map(product => `
+          <div class="bg-zinc-50 dark:bg-zinc-700 rounded-xl p-6 flex flex-col md:flex-row items-center gap-4">
+            <img src="assets/${product.image}" alt="${product.name}" class="w-20 h-20 object-cover rounded-lg">
+            <div class="flex-1">
+              <h3 class="font-bold text-lg">${product.name}</h3>
+              <p class="text-zinc-600 dark:text-zinc-400">${product.category} • ${product.size} • ${product.color}</p>
+              <p class="text-pink-500 font-bold">$${product.price} • Stock: ${product.stock}</p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="editProduct(${product.id})" class="floating-btn px-4 py-2 rounded-lg bg-blue-500 text-white font-bold hover:bg-blue-600 transition-all">Edit</button>
+              <button onclick="deleteProduct(${product.id})" class="floating-btn px-4 py-2 rounded-lg bg-red-500 text-white font-bold hover:bg-red-600 transition-all">Delete</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Display users
+      function displayUsers() {
+        const container = document.getElementById('usersList');
+        container.innerHTML = users.map(user => `
+          <div class="bg-zinc-50 dark:bg-zinc-700 rounded-xl p-6 flex justify-between items-center">
+            <div>
+              <h3 class="font-bold text-lg">${user.name}</h3>
+              <p class="text-zinc-600 dark:text-zinc-400">${user.email}</p>
+              <span class="text-sm ${user.is_admin ? 'text-pink-500' : 'text-zinc-500'}">${user.is_admin ? 'Admin' : 'User'}</span>
+            </div>
+            <button onclick="deleteUser(${user.id})" class="floating-btn px-4 py-2 rounded-lg bg-red-500 text-white font-bold hover:bg-red-600 transition-all">Delete</button>
+          </div>
+        `).join('');
+      }
+
+      // Display orders
+      function displayOrders() {
+        const container = document.getElementById('ordersList');
+        container.innerHTML = orders.map(order => `
+          <div class="bg-zinc-50 dark:bg-zinc-700 rounded-xl p-6">
+            <div class="flex justify-between items-center mb-4">
+              <h3 class="font-bold text-lg">Order #${order.id}</h3>
+              <span class="text-pink-500 font-bold">$${order.total}</span>
+            </div>
+            <p class="text-zinc-600 dark:text-zinc-400">Date: ${new Date(order.created_at).toLocaleDateString()}</p>
+            <p class="text-zinc-600 dark:text-zinc-400">Items: ${order.items ? order.items.length : 0}</p>
+          </div>
+        `).join('');
+      }
+
+      // Update stats
+      function updateStats() {
+        document.getElementById('totalProducts').textContent = products.length;
+        document.getElementById('totalUsers').textContent = users.length;
+        document.getElementById('totalOrders').textContent = orders.length;
+        const totalRevenue = orders.reduce((sum, order) => sum + parseFloat(order.total), 0);
+        document.getElementById('totalRevenue').textContent = `$${totalRevenue.toFixed(2)}`;
+      }
+
+      // Tab switching
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tab = btn.dataset.tab;
+          
+          // Update button styles
+          document.querySelectorAll('.tab-btn').forEach(b => {
+            b.classList.remove('bg-pink-500', 'text-white');
+            b.classList.add('bg-zinc-200', 'dark:bg-zinc-700', 'text-zinc-700', 'dark:text-zinc-300');
+          });
+          btn.classList.remove('bg-zinc-200', 'dark:bg-zinc-700', 'text-zinc-700', 'dark:text-zinc-300');
+          btn.classList.add('bg-pink-500', 'text-white');
+          
+          // Show/hide content
+          document.querySelectorAll('.tab-content').forEach(content => content.classList.add('hidden'));
+          document.getElementById(`${tab}Tab`).classList.remove('hidden');
+        });
+      });
+
+      // Product modal
+      const productModal = document.getElementById('productModal');
+      const addProductBtn = document.getElementById('addProductBtn');
+      const closeProductModal = document.getElementById('closeProductModal');
+      const cancelProductBtn = document.getElementById('cancelProductBtn');
+      const productForm = document.getElementById('productForm');
+
+      addProductBtn.onclick = () => {
+        document.getElementById('productModalTitle').textContent = 'Add New Product';
+        productForm.reset();
+        document.getElementById('productId').value = '';
+        productModal.classList.remove('hidden');
+      };
+
+      closeProductModal.onclick = () => productModal.classList.add('hidden');
+      cancelProductBtn.onclick = () => productModal.classList.add('hidden');
+
+      // Product form submission
+      productForm.onsubmit = async (e) => {
+        e.preventDefault();
+        const formData = new FormData(productForm);
+        const productData = Object.fromEntries(formData);
+        
+        const isEdit = productData.id;
+        const url = isEdit ? `http://localhost:5000/api/products/${productData.id}` : 'http://localhost:5000/api/products';
+        const method = isEdit ? 'PUT' : 'POST';
+
+        try {
+          const res = await fetch(url, {
+            method,
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(productData)
+          });
+
+          if (res.ok) {
+            alert(isEdit ? 'Product updated!' : 'Product added!');
+            productModal.classList.add('hidden');
+            loadProducts();
+            updateStats();
+          } else {
+            alert('Failed to save product');
+          }
+        } catch (error) {
+          console.error('Error saving product:', error);
+          alert('Failed to save product');
+        }
+      };
+
+      // Global functions for edit/delete
+      window.editProduct = function(productId) {
+        const product = products.find(p => p.id === productId);
+        if (product) {
+          document.getElementById('productModalTitle').textContent = 'Edit Product';
+          document.getElementById('productId').value = product.id;
+          document.getElementById('productName').value = product.name;
+          document.getElementById('productPrice').value = product.price;
+          document.getElementById('productDescription').value = product.description;
+          document.getElementById('productCategory').value = product.category;
+          document.getElementById('productSize').value = product.size;
+          document.getElementById('productColor').value = product.color;
+          document.getElementById('productStock').value = product.stock;
+          document.getElementById('productImage').value = product.image;
+          productModal.classList.remove('hidden');
+        }
+      };
+
+      window.deleteProduct = async function(productId) {
+        if (confirm('Are you sure you want to delete this product?')) {
+          try {
+            const res = await fetch(`http://localhost:5000/api/products/${productId}`, {
+              method: 'DELETE'
+            });
+            if (res.ok) {
+              alert('Product deleted!');
+              loadProducts();
+              updateStats();
+            } else {
+              alert('Failed to delete product');
+            }
+          } catch (error) {
+            console.error('Error deleting product:', error);
+            alert('Failed to delete product');
+          }
+        }
+      };
+
+      window.deleteUser = async function(userId) {
+        if (confirm('Are you sure you want to delete this user?')) {
+          try {
+            const res = await fetch(`http://localhost:5000/api/users/${userId}`, {
+              method: 'DELETE'
+            });
+            if (res.ok) {
+              alert('User deleted!');
+              loadUsers();
+              updateStats();
+            } else {
+              alert('Failed to delete user');
+            }
+          } catch (error) {
+            console.error('Error deleting user:', error);
+            alert('Failed to delete user');
+          }
+        }
+      };
+
+      // Admin login
+      document.getElementById('adminLoginBtn').onclick = () => {
+        document.getElementById('loginModal').classList.remove('hidden');
+      };
+
+      // Regular login modal
+      const loginBtn = document.getElementById('loginBtn');
+      const loginModal = document.getElementById('loginModal');
+      const closeLoginModal = document.getElementById('closeLoginModal');
+      const showRegister = document.getElementById('showRegister');
+      const loginForm = document.getElementById('loginForm');
+      const registerForm = document.getElementById('registerForm');
+      
+      loginBtn.onclick = () => loginModal.classList.remove('hidden');
+      closeLoginModal.onclick = () => loginModal.classList.add('hidden');
+      showRegister.onclick = () => {
+        loginForm.classList.add('hidden');
+        registerForm.classList.remove('hidden');
+      };
+
+      loginForm.onsubmit = async (e) => {
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(loginForm));
+        const res = await fetch('http://localhost:5000/api/users/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        if (res.ok) {
+          const result = await res.json();
+          localStorage.setItem('tsc_token', result.token);
+          localStorage.setItem('tsc_user', JSON.stringify(result.user));
+          loginModal.classList.add('hidden');
+          checkAdminStatus();
+        } else {
+          alert('Login failed');
+        }
+      };
+
+      // Update cart count
+      const cart = JSON.parse(localStorage.getItem('tsc_cart') || '[]');
+      document.getElementById('cartCount').textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+      // Check admin status on page load
+      checkAdminStatus();
+    });
+  </script>
+</body>
+</html> 

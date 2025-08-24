@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TS Clothing Studio</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.4.1/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Montserrat', sans-serif; }
+    .floating-btn { box-shadow: 0 8px 24px rgba(0,0,0,0.18); }
+    .transition-all { transition: all 0.3s cubic-bezier(.4,0,.2,1); }
+    .dark-mode { background: #18181b; color: #f4f4f5; }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-pink-100 via-purple-100 to-blue-100 min-h-screen relative transition-all">
+  <!-- Navbar -->
+  <nav class="flex justify-between items-center px-6 py-4 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-md fixed w-full z-20 shadow-md">
+    <a href="index.html" class="text-3xl font-black tracking-tight text-purple-700 dark:text-pink-400">TS Clothing Studio</a>
+    <div class="hidden md:flex gap-8 text-lg font-bold">
+      <a href="shop.html" class="hover:text-pink-500 transition-all">Shop</a>
+      <a href="about.html" class="hover:text-pink-500 transition-all">About</a>
+      <a href="contact.html" class="hover:text-pink-500 transition-all">Contact</a>
+      <a href="admin.html" class="hover:text-pink-500 transition-all">Admin</a>
+    </div>
+    <div class="flex gap-4 items-center">
+      <button id="darkModeToggle" class="floating-btn p-2 rounded-full bg-zinc-200 dark:bg-zinc-700 hover:bg-pink-400 dark:hover:bg-pink-500 transition-all" title="Toggle dark mode">
+        <svg id="darkModeIcon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m8.66-13.66l-.71.71M4.05 19.07l-.71.71M21 12h-1M4 12H3m16.66 5.66l-.71-.71M4.05 4.93l-.71-.71" /></svg>
+      </button>
+      <button id="loginBtn" class="floating-btn px-4 py-2 rounded-full bg-purple-600 text-white font-bold hover:bg-pink-500 transition-all">Login</button>
+      <a href="cart.html" class="floating-btn p-2 rounded-full bg-pink-500 text-white hover:bg-purple-600 transition-all relative">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.35 2.7A1 1 0 007 17h10a1 1 0 00.95-.68l3.58-7.16A1 1 0 0021 8H7.42" /></svg>
+        <span id="cartCount" class="absolute -top-2 -right-2 bg-white text-pink-500 rounded-full px-2 text-xs font-bold">0</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="pt-32 pb-16 px-4 md:px-0 flex flex-col items-center text-center">
+    <h1 class="text-5xl md:text-7xl font-black mb-4 text-purple-700 dark:text-pink-400 animate-fade-in">Gen Z Fashion, <span class="bg-gradient-to-r from-pink-500 to-purple-500 bg-clip-text text-transparent">Unleashed</span></h1>
+    <p class="text-xl md:text-2xl text-zinc-700 dark:text-zinc-200 mb-8 animate-fade-in delay-100">Shop the boldest, freshest styles. Express yourself. Stand out.</p>
+    <a href="shop.html" class="floating-btn px-8 py-4 rounded-full bg-pink-500 text-white text-xl font-bold hover:bg-purple-600 transition-all animate-bounce">Shop Now</a>
+  </section>
+
+  <!-- Featured Products Placeholder -->
+  <section class="max-w-6xl mx-auto px-4 py-12">
+    <h2 class="text-3xl font-bold mb-8 text-center text-zinc-800 dark:text-zinc-100">Featured Products</h2>
+    <div id="featuredProducts" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+      <!-- JS will inject product cards here -->
+    </div>
+  </section>
+
+  <!-- Login/Register Modal -->
+  <div id="loginModal" class="fixed inset-0 bg-black/40 flex items-center justify-center z-50 hidden">
+    <div class="bg-white dark:bg-zinc-900 rounded-2xl p-8 w-full max-w-md shadow-2xl relative animate-fade-in">
+      <button id="closeLoginModal" class="absolute top-4 right-4 text-zinc-400 hover:text-pink-500 text-2xl">&times;</button>
+      <h3 class="text-2xl font-bold mb-4">Login to TS Clothing Studio</h3>
+      <form id="loginForm" class="flex flex-col gap-4">
+        <input type="email" name="email" placeholder="Email" required class="p-3 rounded bg-zinc-100 dark:bg-zinc-800">
+        <input type="password" name="password" placeholder="Password" required class="p-3 rounded bg-zinc-100 dark:bg-zinc-800">
+        <button type="submit" class="floating-btn bg-purple-600 text-white font-bold py-3 rounded hover:bg-pink-500 transition-all">Login</button>
+      </form>
+      <p class="mt-4 text-sm text-zinc-500">Don't have an account? <button id="showRegister" class="text-pink-500 font-bold">Register</button></p>
+      <form id="registerForm" class="flex-col gap-4 hidden mt-4">
+        <input type="text" name="name" placeholder="Name" required class="p-3 rounded bg-zinc-100 dark:bg-zinc-800">
+        <input type="email" name="email" placeholder="Email" required class="p-3 rounded bg-zinc-100 dark:bg-zinc-800">
+        <input type="password" name="password" placeholder="Password" required class="p-3 rounded bg-zinc-100 dark:bg-zinc-800">
+        <button type="submit" class="floating-btn bg-pink-500 text-white font-bold py-3 rounded hover:bg-purple-600 transition-all">Register</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="w-full py-8 text-center text-zinc-500 dark:text-zinc-400 bg-white/80 dark:bg-zinc-900/80 mt-16">
+    &copy; 2024 TS Clothing Studio. All rights reserved.
+  </footer>
+
+  <!-- Animations -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Dark mode toggle
+      const darkModeToggle = document.getElementById('darkModeToggle');
+      const html = document.documentElement;
+      darkModeToggle.addEventListener('click', () => {
+        html.classList.toggle('dark');
+        localStorage.setItem('tsc_dark', html.classList.contains('dark'));
+      });
+      if (localStorage.getItem('tsc_dark') === 'true') html.classList.add('dark');
+
+      // Login/Register modal
+      const loginBtn = document.getElementById('loginBtn');
+      const loginModal = document.getElementById('loginModal');
+      const closeLoginModal = document.getElementById('closeLoginModal');
+      const showRegister = document.getElementById('showRegister');
+      const loginForm = document.getElementById('loginForm');
+      const registerForm = document.getElementById('registerForm');
+      loginBtn.onclick = () => loginModal.classList.remove('hidden');
+      closeLoginModal.onclick = () => loginModal.classList.add('hidden');
+      showRegister.onclick = () => {
+        loginForm.classList.add('hidden');
+        registerForm.classList.remove('hidden');
+      };
+      registerForm.onsubmit = async (e) => {
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(registerForm));
+        const res = await fetch('http://localhost:5000/api/users/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        if (res.ok) {
+          alert('Registration successful! Please login.');
+          registerForm.classList.add('hidden');
+          loginForm.classList.remove('hidden');
+        } else {
+          alert('Registration failed.');
+        }
+      };
+      loginForm.onsubmit = async (e) => {
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(loginForm));
+        const res = await fetch('http://localhost:5000/api/users/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        if (res.ok) {
+          const result = await res.json();
+          localStorage.setItem('tsc_token', result.token);
+          localStorage.setItem('tsc_user', JSON.stringify(result.user));
+          loginModal.classList.add('hidden');
+          alert('Login successful!');
+        } else {
+          alert('Login failed.');
+        }
+      };
+
+      // Featured products fetch
+      fetch('http://localhost:5000/api/products')
+        .then(res => res.json())
+        .then(products => {
+          const container = document.getElementById('featuredProducts');
+          container.innerHTML = products.slice(0, 4).map(product => `
+            <div class="bg-white dark:bg-zinc-800 rounded-xl shadow-lg p-4 flex flex-col items-center hover:scale-105 hover:shadow-2xl transition-all cursor-pointer animate-fade-in">
+              <img src="assets/${product.image}" alt="${product.name}" class="w-32 h-32 object-cover rounded-lg mb-4 hover:scale-110 transition-all">
+              <h3 class="font-bold text-lg mb-2">${product.name}</h3>
+              <p class="text-pink-500 font-black text-xl mb-2">$${product.price}</p>
+              <a href="product.html?id=${product.id}" class="floating-btn px-4 py-2 rounded-full bg-purple-600 text-white font-bold hover:bg-pink-500 transition-all">View</a>
+            </div>
+          `).join('');
+        });
+    });
+  </script>
+  <script>
+    // Simple fade-in animation
+    document.querySelectorAll('.animate-fade-in').forEach((el, i) => {
+      el.style.opacity = 0;
+      setTimeout(() => {
+        el.style.transition = 'opacity 0.8s cubic-bezier(.4,0,.2,1)';
+        el.style.opacity = 1;
+      }, 200 + i * 100);
+    });
+  </script>
+</body>
+</html> 
